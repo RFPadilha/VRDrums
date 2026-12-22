@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CS_SCOPE = "VRDrums/Assets/VRDrums/"
+CS_SCOPE = "Assets/VRDrums/"
 MD_SCOPE = "docs/"
 MD_ROOT_FILES = {"README.md", "CLAUDE.md"}
 

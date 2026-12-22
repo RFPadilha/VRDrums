@@ -15,9 +15,8 @@ marcos da PoC, está em [../PLANO.md](../PLANO.md). Consultar antes de decisões
 ## Estrutura
 
 ```
-VRDrums/                  raiz do repositório
-  VRDrums/                projeto Unity
-    Assets/VRDrums/       todo código e conteúdo autoral (Core, Presentation, Tests, Content)
+./                        raiz do repositório e do projeto Unity
+  Assets/VRDrums/         todo código e conteúdo autoral (Core, Presentation, Tests, Content)
   docs/                   documentação do DrumMR
   tools/hooks/            verificação de padrões usada pelo hook do Claude Code
 ```
@@ -43,10 +42,10 @@ Testes EditMode cobrem o Core. Nomes e mensagens de falha descrevem o que quebra
 ("a nota da caixa não caiu no tempo 2"), não só o valor esperado. O teste prático no headset
 é por build APK (o Link não é suportado na GPU do PC de desenvolvimento).
 
-Batchmode, com o editor fechado:
+Batchmode, com o editor fechado, a partir da raiz do repositório:
 
 ```bash
-"D:/Unity/6000.3.27f2/Editor/Unity.exe" -batchmode -quit -projectPath "D:/ChillestCapybara/VRProj/VRDrums/VRDrums" -runTests -testPlatform EditMode -testResults "Logs/editmode-results.xml" -logFile "Logs/batch.log"
+"D:/Unity/6000.3.27f2/Editor/Unity.exe" -batchmode -quit -projectPath "$(pwd)" -runTests -testPlatform EditMode -testResults "Logs/editmode-results.xml" -logFile "Logs/batch.log"
 ```
 
 ## Convenções
@@ -82,7 +81,7 @@ Legível e pouco verbosa, no mesmo espírito dos comentários.
 ## Hook de padrões
 
 `.claude/settings.json` roda `tools/hooks/check_standards.py` após cada Edit ou Write.
-Escopo: `.cs` em `VRDrums/Assets/VRDrums/`, `.md` em `docs/`, `README.md` e `CLAUDE.md`.
+Escopo: `.cs` em `Assets/VRDrums/`, `.md` em `docs/`, `README.md` e `CLAUDE.md`.
 
 - **Bloqueia** (corrigir antes de seguir): traços e setas Unicode; `->` ou `=>` em comentários
   e no texto de `.md`; `///`.
@@ -90,4 +89,4 @@ Escopo: `.cs` em `VRDrums/Assets/VRDrums/`, `.md` em `docs/`, `README.md` e `CLA
   de `//`; palavras de comentário sobre a tarefa.
 
 Após alterar o script, rodar `python tools/hooks/check_standards.py --selftest`.
-O hook só carrega em sessões abertas nesta pasta (`VRProj/VRDrums/`).
+O hook só carrega em sessões abertas na raiz do repositório.

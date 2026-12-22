@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2eeee57cb02f03f48bdab8cda07c28b0
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 222171
+  packageName: DryWetMIDI
+  packageVersion: 9.0.0
+  assetPath: Assets/Melanchall/DryWetMIDI/Plugins/Windows/ARM64/Windows.Devices.Midi2.pri
+  uploadId: 1092990
